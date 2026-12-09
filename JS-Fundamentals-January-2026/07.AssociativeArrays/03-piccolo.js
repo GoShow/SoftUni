@@ -1,11 +1,10 @@
-function printParkingLot(input) {
-    let parkingLot = new Map();
+function piccolo(input) {
+    let parkingLot = new Set();
 
     for (let row of input) {
         let [direction, carNumber] = row.split(', ');
-
         if (direction === 'IN') {
-            parkingLot.set(carNumber, true);
+            parkingLot.add(carNumber);
         } else {
             parkingLot.delete(carNumber);
         }
@@ -14,7 +13,9 @@ function printParkingLot(input) {
     if (parkingLot.size === 0) {
         console.log('Parking Lot is Empty');
     } else {
-        for (let carNumber of Array.from(parkingLot.keys()).sort()) {
+        let sortedCarNumbers = Array.from(parkingLot).sort();
+
+        for (let carNumber of sortedCarNumbers) {
             console.log(carNumber);
         }
     }
