@@ -1,4 +1,4 @@
-function piccolo(input) {
+function printParkingLot(input) {
     let parkingLot = new Set();
 
     for (let row of input) {
