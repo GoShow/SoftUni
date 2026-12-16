@@ -8,7 +8,7 @@ function passwordGenerator(input) {
     let index = 0;
 
     for (let char of password) {
-        if (vowels.indexOf(char) !== -1) {
+        if (vowels.includes(char)) {
             result += third[index].toUpperCase();
 
             index++;
