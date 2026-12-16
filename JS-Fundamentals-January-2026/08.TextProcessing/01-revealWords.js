@@ -1,15 +1,17 @@
-function printRevealedWords(words, text) {
+function revealWords(words, text) {
     let wordsArray = words.split(', ');
     let textArray = text.split(' ');
+    let wordsMap = new Map();
+
+    for (let word of wordsArray) {
+        let key = '*'.repeat(word.length);
+        wordsMap.set(key, word);
+    }
 
     for (let i = 0; i < textArray.length; i++) {
-        if (textArray[i].startsWith('*')) {
-            for (let word of wordsArray) {
-                if (word.length === textArray[i].length) {
-                    textArray[i] = word;
-                    break;
-                }
-            }
+        if (wordsMap.has(textArray[i])) {
+            let currentWord = wordsMap.get(textArray[i])
+            textArray[i] = currentWord;
         }
     }
 
