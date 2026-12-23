@@ -11,7 +11,7 @@ function netherRealms(input) {
         let health = 0;
         let damage = 0;
 
-        const healthSymbols = name.match(/[^0-9+*\/.-]/g) || [];
+        const healthSymbols = name.match(/[^0-9+\-*\/.]/g) || [];
 
         for (const symbol of healthSymbols) {
             health += symbol.charCodeAt(0);
